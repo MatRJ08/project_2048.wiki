@@ -10,19 +10,50 @@ Se crea una venta muy pequeña que será sólo utilizada para la detección del 
 La primer detección que se hace, es si se presionó alguna tecla, luego revisa si la tecla presionada sirve para mover, es decir, si presionó alguna flecha o alguna tecla del WASD.
 
 ### 3.2) Encontrar números diferentes de "0"
+
 Cuando el juego sabe hacia que dirección deseas mover, va revisar todos las posiciones de la matriz, y almacena todos los números diferentes de "0" en un array. 
 
 ### 3.3) Mover los numeros
 Si la tecla presionada fue para mover la matriz en forma vertical (flecha izquierda, a, flecha derecha, d), el juego empezará a mover, empezando con el número más cercano a la esquina superior derecha/izquierda (izquierda si mueve a la izquierda y derecha si mueve a la derecha) y terminando en el número más cercano a la esquina inferior izquierda/derecha (izquierda si mueve a la derecha, derecha si mueve a la izquierda). Cada número se moverá cuántas veces pueda mientras cumpla con las siguientes 3 reglas
-a) Si el numero que se encuentra a su lado, en la dirección que desea moverse, es igual a 0
+
+a) Si el numero que se encuentra a su lado, en la dirección que desea moverse, es igual a 0.
 
 b) Si el número que se va mover y el numero que se encuentra a su lado, en la dirección que desea moverse, son iguales.
 
 c) Si la posición que se desea mover no se encuentra en ninguno de estos valores [-1,y] [4,y] [x,-1] [x,4].
 
 ### 3.4 Sumar números
-Si la pinto 3.3.c) se cumple, el programa agregará en el número a la par o vecino en la dirección seleccionada, la suma de ambos números, y en la posición del número que se desea mover un 0.
+
+Si la pinto "3.3.c)" se cumple, el programa agregará en el número a la par o vecino en la dirección seleccionada, la suma de ambos números, y en la posición del número que se desea mover un 0.
 
 ### 3.5)El jugador gana si alguno de sus números llega a 2048
-A la hora de hacer la suma de números, el juego revisa si esta suma es igual a 2048, si esto se cumple el jugador ha ganado y se le presentará la tabla de posiciones
+
+A la hora de hacer la suma de números, el juego revisa si esta suma es igual a 2048, si esto se cumple el jugador ha ganado y se le presentará la tabla de posiciones.
+
 ### 3.6)Pierdes a la hora de no poder ejecutar movimientos, o al haber superado los 5:00 min de juego.
+
+Para el juego analizar que el jugador haya perdido, analiza cada número de la matriz y busca que cumpla estas condiciones:
+
+a) Que sea diferente de 0.
+
+b) Que sus vecinos en las cuatro direcciones, sean diferentes a si mismo.
+
+Además de esto el juego posee un contador en milisegundos, el cual se define en 3000 milisegundos, lo cual se traduce a 5 min. Este contador va ir disminuyendo en 1 milisegundos al final del while principal, el cual posee un time-sleep de 1 milisegundo. Al el contador llega a ser igual o menor que 0, el jugador pierde (esto es verificado a la hora de presionar una tecla y al inicio del while) y se le muestra la tabla de posiciones.
+
+###3.7) Almacenar puntuación
+
+Cada vez que dos número son sumados "3.4", el juego toma esa suma, y la suma a una variable que fue definida en 0 al inicio del programa.
+
+### 3.8) Agregar puntuación a la tabla de posiciones
+
+A la hora de ganar o perder el juego revisa el archivo "scores.txt" y lo lee línea por línea. Cada una de estas líneas son almacenadas en un array principal. El juego cada un de los strings del array con un string.split("= "), creando un nuevo array que tenga almacenado, en la posición [0] el nombre del jugador y en la posición [1] su puntuación. Teniendo esto el juego revisa si la puntuación del jugador actual es mayor a la de alguna de las almacenadas recientemente si es así efectúa alguna de las siguientes acciones.
+
+a) Si es sólo es mayor a la última posiciones, se almacena en la ultima posición.
+
+b) Si encuentra que es mayor a cualquier otra posición (es decir que aún no haya llegado a la última), primero en el array principal, empieza a mover desde la penúltima posición, todos los números una posición más, hasta llegar al de la posición a la que es mayor, esa posición la iguala al nombre y a la puntuación del jugador actual. Es decir, si la nueva puntuación es mayor a la puntuación en la posición del array [7], empieza a mover desde la posición [8]
+ (recordando que el array empieza en 0, y que la tabla de pociones sólo almacena 10 puntuaciones), todas las puntuaciones una posición a la derecha, quedando la de la posición [8] en la posición [9], la de la posición [7] en la [8] y la nueva puntuación en la posición [7].
+
+Si la puntuación es menor a la menor del array principal, no es agregada a ningún lado.
+
+###3.8 Mostrar tabla de puntuaciones
+
