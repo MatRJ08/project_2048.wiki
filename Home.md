@@ -5,7 +5,7 @@ Versión mejorada del juego 2048, donde el jugador puede seleccionar la base num
 
 ### 3.1) Detectar el teclado
 
-Para la detección de las teclas se utiliza pygame. Despued de que el juego confirme que puedes utilizar tu nickname (explicado en el punto 3.), pygame se va iniciar.
+Para la detección de las teclas se utiliza pygame. Después de que el juego confirme que puedes utilizar tu nickname (explicado en el punto 3.), pygame se va iniciar.
 Se crea una venta muy pequeña que será sólo utilizada para la detección del teclado.
 La primer detección que se hace, es si se presionó alguna tecla, luego revisa si la tecla presionada sirve para mover, es decir, si presionó alguna flecha o alguna tecla del WASD.
 
@@ -13,7 +13,7 @@ La primer detección que se hace, es si se presionó alguna tecla, luego revisa 
 
 Cuando el juego sabe hacia que dirección deseas mover, va revisar todos las posiciones de la matriz, y almacena todos los números diferentes de "0" en un array. 
 
-### 3.3) Mover los numeros
+### 3.3) Mover los números
 Si la tecla presionada fue para mover la matriz en forma vertical (flecha izquierda, a, flecha derecha, d), el juego empezará a mover, empezando con el número más cercano a la esquina superior derecha/izquierda (izquierda si mueve a la izquierda y derecha si mueve a la derecha) y terminando en el número más cercano a la esquina inferior izquierda/derecha (izquierda si mueve a la derecha, derecha si mueve a la izquierda). Cada número se moverá cuántas veces pueda mientras cumpla con las siguientes 3 reglas
 
 a) Si el numero que se encuentra a su lado, en la dirección que desea moverse, es igual a 0.
@@ -55,5 +55,42 @@ b) Si encuentra que es mayor a cualquier otra posición (es decir que aún no ha
 
 Si la puntuación es menor a la menor del array principal, no es agregada a ningún lado.
 
-### 3.9 Mostrar tabla de puntuaciones
+### 3.9) Mostrar tabla de puntuaciones
 
+El programa va abrir el archivo "scores.txt" y lo va leer linea por linea, cada una de estas lineas serán almacenadas en un array, que más tarde será recorrido y mostrado al usuario con un header que dice "---leaderboard---".
+
+### 3.10) Escoger un nickname
+
+Como primera instancia al correr el juego, se le va mostrar al usuario la tabla de posiciones y se le va solicitar que digite un nickname, para que el nickname sea aceptado se deben cumplir dos condiciones
+
+a) Que no este presente en la tabla de posiciones
+
+b) Que posea exactamente 3 caracteres (esto con la idea de parecer un leaderboard indie)
+
+Si estas condiciones no se cumplen se volverá a imprimir el leaderboard y se le volverá a solicitar al usuario que digite un nickname.
+
+### 3.11) Escoger una la base númerica
+
+Luego de que el juego acepte el nickname digitado por el usuario, el juego le enseñara un menú con las cuatro opciones de bases númericas.
+
+1.Decimal 
+2.Octal
+3.Hexadecimal
+4.Binario
+
+El usuario debe digitar alguno de los números con los que esta listadas las opciones, después de esto el juego almacenara en una variable la base seleccionada
+
+### 3.12) Mostrar juego
+
+El juego lo primero que hace es recorrer la matriz y imprimirla linea por linea de arriba a abajo, luego imprime el nickname del usuario con su puntuación actual.
+
+La matriz en un inicio es definida, con un cero en cada una de sus posiciones y se imprime al inicio del juego y cada vez que se efectúa un movimiento.
+
+### 3.13) Generación de "2" aleatorios
+
+A la hora de realizar la primera impresión o algún movimiento el juego va generar un "2" en una posición aleatoria.
+Para lograr esto el juego define las variables "x" y "y" en un numero aleatorio del 0 al tres, luego verifica que en la matriz la posición [x][y], sea sea igual a 0, si esto se cumple a esa posición le da un valor de 0, si eso no se cumpĺe el programa verifica si existe algún "0" en la matriz, si es así, repite el paso.
+
+### 3.14) Cambiar números a base escogida
+
+Cada vez que el juego desea imprimir la matriz, este verifica la variable de la base seleccionada por el usuario, si la base es decimal lo imprime de manera normal ya que el juego siempre se está ejecutando en esta base, si de lo contrario, la base seleccionada no es decimal, el juego va transcribir de cada fila,  numero por numero, la matriz, utilizando el método de dividir el numero por la base y tomar los residuos, y imprime fila por fila los nuevos números transcritos.
