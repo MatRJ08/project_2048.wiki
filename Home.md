@@ -1,6 +1,72 @@
 ## 1) Descripción del proyecto
 Versión mejorada del juego 2048, donde el jugador puede seleccionar la base numérica en la que desea ver los números del juego. Además de tener un agregado de una tabla de posiciones con los 10 mejores puntuaciones locales.
 
+## 2) Planificación y administración del proyecto
+
+### 2.1) Historias de usuario y features de usuario:
+
+Historia:
+
+a) Yo como usuario deseo seleccionar el nickname que voy a utilizar 
+
+Features:
+
+a.1) Escribir nickname
+
+Historia:
+
+b) Yo como jugador quiero seleccionar la base numérica
+
+Features:
+
+b.1) Seleccionar decimal
+b.2) Seleccionar octal
+b.3) Seleccionar hexadecimal
+b.4) Seleccionar binario
+
+Historia:
+
+Yo como usuario deseo mover el tablero de juego
+
+Features:
+
+c.1) Mover todos los números lo más a la derecha posible.
+c.2) Mover todos los números lo más a la izquierda posible.
+c.3) Mover todos los números lo más hacia abajo posible.
+c.4) Mover todos los números lo más hacia arriba posible.
+
+Historia:
+
+d) Yo como usuario deseo saber si perdí o gané
+
+Features:
+
+d.1) Mostrar mensaje "has ganado", leaderboard más puntuación
+
+d.2) Mostrar mensaje "has perdido", leaderboard más puntuación
+
+### 2.2) Distribución de historias de usuario por criticalidad
+
+Las historias se ordenara de desde la que posee el valor más alto hasta la del valor mínimo
+
+a)Mover tablero
+
+b)Seleccionar nickname
+
+c)Seleccionar base
+
+d) Saber si perdió o ganó
+
+### 2.3) Descomposición de story por tareas
+
+2.3.1) Primera Iteracion Semana 1
+
+Creación de la impresión del tablero y  generador de números aleatorios. Creación del movimiento y suma de números. Se encargó Mathew Rojas
+
+2.3.2) Segunda Iteracion. Semana 2
+Creación del leaderboard, tiempo de juego, menús de selección (:
+
+
 ## 3) Algoritmos
 
 ### 3.1) Detectar el teclado
