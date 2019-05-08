@@ -40,7 +40,7 @@ b) Que sus vecinos en las cuatro direcciones, sean diferentes a si mismo.
 
 Además de esto el juego posee un contador en milisegundos, el cual se define en 3000 milisegundos, lo cual se traduce a 5 min. Este contador va ir disminuyendo en 1 milisegundos al final del while principal, el cual posee un time-sleep de 1 milisegundo. Al el contador llega a ser igual o menor que 0, el jugador pierde (esto es verificado a la hora de presionar una tecla y al inicio del while) y se le muestra la tabla de posiciones.
 
-###3.7) Almacenar puntuación
+### 3.7) Almacenar puntuación
 
 Cada vez que dos número son sumados "3.4", el juego toma esa suma, y la suma a una variable que fue definida en 0 al inicio del programa.
 
@@ -55,5 +55,5 @@ b) Si encuentra que es mayor a cualquier otra posición (es decir que aún no ha
 
 Si la puntuación es menor a la menor del array principal, no es agregada a ningún lado.
 
-###3.8 Mostrar tabla de puntuaciones
+### 3.9 Mostrar tabla de puntuaciones
 
